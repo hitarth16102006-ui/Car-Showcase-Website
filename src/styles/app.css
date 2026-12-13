@@ -113,6 +113,40 @@ body.light-theme {
   to { opacity: 1; transform: translateY(0); }
 }
 
+body.light-theme .hero-overlay {
+  background:
+    linear-gradient(to bottom, rgba(246, 242, 233, 0.55), rgba(246, 242, 233, 0.9)),
+    linear-gradient(to right, rgba(246, 242, 233, 0.88), rgba(246, 242, 233, 0.35));
+}
+
+body.light-theme .av-hero .hero-small {
+  color: var(--av-accent-text);
+}
+
+body.light-theme .av-hero .hero-heading,
+body.light-theme .av-hero .hero-heading .word {
+  color: var(--av-heading);
+}
+
+body.light-theme .av-hero .hero-heading .word.highlight {
+  color: var(--av-accent);
+}
+
+body.light-theme .av-hero .hero-text,
+body.light-theme .av-hero-note {
+  color: var(--av-text);
+}
+
+body.light-theme .av-hero-note span {
+  color: var(--av-heading);
+}
+
+body.light-theme .av-hero .learn-btn {
+  color: var(--av-heading);
+  border-color: var(--av-learn-border);
+  background: var(--av-learn-bg);
+}
+
 .av-hero .hero-small {
   color: #ff6b74;
 }
@@ -228,6 +262,7 @@ body.light-theme {
   margin: 0;
   padding: 0.7rem 0.85rem;
   font-size: 0.82rem;
+  gap: 0.35rem;
 }
 
 .av-compare-button,
@@ -642,6 +677,7 @@ body.light-theme .av-home-cta {
 
 .av-form {
   display: grid;
+  align-content: start;
   gap: 1rem;
 }
 
@@ -1740,6 +1776,7 @@ body.light-theme .av-emi-result {
   .av-contact-layout,
   .av-admin-layout {
     grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    align-items: start;
   }
 
   .av-about-story {
