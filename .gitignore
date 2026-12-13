@@ -2,6 +2,11 @@ node_modules/
 coverage/
 dist/
 ppt-assets/
+eval3-guides/
+AUTOVERSE_FEE2_Evaluation_3.pptx
+capture_screenshots.mjs
+build_eval3_deck.py
+verify_pptx.py
 .DS_Store
 *.log
 .vscode/
