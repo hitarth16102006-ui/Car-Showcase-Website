@@ -2,11 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { CarProvider } from './context/CarContext';
 import App from './App';
-import '../CSS/style.css';
-import '../CSS/home.css';
-import '../CSS/cars.css';
-import '../CSS/animations.css';
-import '../CSS/responsive.css';
+import './styles/base.css';
 import './styles/app.css';
 
 let theme = 'dark';

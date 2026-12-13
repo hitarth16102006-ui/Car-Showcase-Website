@@ -1,6 +1,7 @@
 node_modules/
 coverage/
 dist/
+ppt-assets/
 .DS_Store
 *.log
 .vscode/
