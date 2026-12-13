@@ -166,7 +166,8 @@
         "rating": 5,
         "text": "Harman Kardon audio and the carbon roof were the deciding factors for me. Delivery was right on schedule too."
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "audi-r8",
@@ -295,7 +296,8 @@
           "Performance Exhaust"
         ]
       }
-    ]
+    ],
+    "year": 2023
   },
   {
     "id": "mercedes-amg-gt",
@@ -402,7 +404,8 @@
         "rating": 5,
         "text": "Nappa leather interior feels genuinely premium. Sales team here answered every spec question before I even visited."
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "ferrari-sf90",
@@ -509,7 +512,8 @@
         "rating": 5,
         "text": "Active aero and the carbon monocoque justify every rupee of the premium over lesser supercars in this bracket."
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "lamborghini-huracan",
@@ -616,7 +620,8 @@
         "rating": 5,
         "text": "All-wheel steering makes it feel smaller than it is through tight corners. Booked mine after a track demo day."
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "porsche-911-turbo-s",
@@ -723,7 +728,8 @@
         "rating": 5,
         "text": "The Cabriolet with the power soft top is the perfect weekend car. Premium sound system is a genuine highlight too."
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "lamborghini-aventador-svj",
@@ -797,7 +803,8 @@
           "Removable Carbon Roof Panels"
         ]
       }
-    ]
+    ],
+    "year": 2022
   },
   {
     "id": "ferrari-roma",
@@ -871,7 +878,8 @@
           "Retractable Fabric Roof"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "porsche-panamera-e-hybrid",
@@ -945,7 +953,8 @@
         "priceCr": 1.95,
         "extraFeatures": []
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "audi-rs7-sportback",
@@ -1019,7 +1028,8 @@
           "Dynamic Package Plus"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "bmw-i8",
@@ -1127,7 +1137,8 @@
           "Power Soft Top"
         ]
       }
-    ]
+    ],
+    "year": 2020
   },
   {
     "id": "range-rover-autobiography",
@@ -1215,7 +1226,8 @@
           "Sport Exhaust"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "bentley-continental-gt",
@@ -1289,7 +1301,8 @@
           "Electronic Active Differential"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "rolls-royce-ghost",
@@ -1364,7 +1377,8 @@
           "Rear Theatre Configuration"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "aston-martin-db11",
@@ -1471,7 +1485,8 @@
           "Sports Plus Suspension"
         ]
       }
-    ]
+    ],
+    "year": 2023
   },
   {
     "id": "tesla-model-s-plaid",
@@ -1548,7 +1563,8 @@
           "Extended Battery Pack"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "jaguar-f-type-r",
@@ -1622,7 +1638,8 @@
           "Power-Fold Soft Top"
         ]
       }
-    ]
+    ],
+    "year": 2023
   },
   {
     "id": "mclaren-720s",
@@ -1696,7 +1713,8 @@
           "Retractable Hardtop"
         ]
       }
-    ]
+    ],
+    "year": 2023
   },
   {
     "id": "maserati-mc20",
@@ -1770,7 +1788,8 @@
           "Electrochromic Glass Roof"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "koenigsegg-jesko",
@@ -1844,7 +1863,8 @@
           "Top-Speed Focused Bodywork"
         ]
       }
-    ]
+    ],
+    "year": 2025
   },
   {
     "id": "bugatti-chiron",
@@ -1918,7 +1938,8 @@
           "Elongated Tail for Stability"
         ]
       }
-    ]
+    ],
+    "year": 2023
   },
   {
     "id": "pagani-huayra",
@@ -1992,7 +2013,8 @@
           "Removable Carbon Roof Panels"
         ]
       }
-    ]
+    ],
+    "year": 2022
   },
   {
     "id": "nissan-gt-r",
@@ -2067,7 +2089,8 @@
           "Carbon Fibre Bonnet"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "chevrolet-corvette-z06",
@@ -2141,7 +2164,8 @@
           "Power Retractable Hardtop"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "ford-mustang-shelby-gt500",
@@ -2280,7 +2304,8 @@
           "Track Aero Kit"
         ]
       }
-    ]
+    ],
+    "year": 2022
   },
   {
     "id": "toyota-gr-supra",
@@ -2355,7 +2380,8 @@
           "Wireless Charging"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "mazda-mx5-miata",
@@ -2429,7 +2455,8 @@
           "Power Retractable Fastback Roof"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "land-rover-defender",
@@ -2516,7 +2543,8 @@
           "Adaptive Dynamics"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "mercedes-g-wagon",
@@ -2633,7 +2661,8 @@
           "AMG Widebody Styling"
         ]
       }
-    ]
+    ],
+    "year": 2025
   },
   {
     "id": "hyundai-ioniq-5",
@@ -2710,7 +2739,8 @@
           "Dual Motor Traction"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "kia-ev6-gt",
@@ -2786,7 +2816,8 @@
           "441km Range"
         ]
       }
-    ]
+    ],
+    "year": 2024
   },
   {
     "id": "lucid-air",
@@ -2937,7 +2968,8 @@
           "Track Mode"
         ]
       }
-    ]
+    ],
+    "year": 2025
   },
   {
     "id": "cadillac-escalade-v",
@@ -3066,6 +3098,7 @@
           "22-inch Gloss Black Wheels"
         ]
       }
-    ]
+    ],
+    "year": 2024
   }
 ]

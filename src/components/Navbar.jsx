@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import useLocalStorage from '../hooks/useLocalStorage';
 import { useCars } from '../context/CarContext';
@@ -16,10 +16,12 @@ export default function Navbar() {
   const [theme, setTheme] = useLocalStorage('autoverse:theme', 'dark');
   const { garage, comparison, user, logout } = useCars();
 
+  useEffect(() => {
+    document.body.classList.toggle('light-theme', theme === 'light');
+  }, [theme]);
+
   const toggleTheme = () => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
-    document.body.classList.toggle('light-theme', nextTheme === 'light');
+    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
   };
 
   return (
@@ -33,18 +35,25 @@ export default function Navbar() {
             {links.map(({ to, label, end }) => (
               <li key={to}>
                 <NavLink to={to} end={end} onClick={() => setMenuOpen(false)}>
-                  {label}{label === 'Compare' && comparison.length > 0 && <span className="av-nav-count">{comparison.length}</span>}
+                  {label}
+                  {label === 'Compare' && comparison.length > 0 && (
+                    <span className="av-nav-count">{comparison.length}</span>
+                  )}
                 </NavLink>
               </li>
             ))}
-            <li><NavLink to="/garage" onClick={() => setMenuOpen(false)}>Garage{garage.length > 0 && <span className="av-nav-count">{garage.length}</span>}</NavLink></li>
+            <li>
+              <NavLink to="/garage" onClick={() => setMenuOpen(false)}>
+                Garage{garage.length > 0 && <span className="av-nav-count">{garage.length}</span>}
+              </NavLink>
+            </li>
           </ul>
         </div>
         <div className="nav-buttons">
           {user ? (
             <>
               <Link className="login-btn" to="/admin" onClick={() => setMenuOpen(false)}>Add a car</Link>
-              <button type="button" className="signup-btn" onClick={logout}>Sign out</button>
+              <button type="button" className="signup-btn" onClick={() => { setMenuOpen(false); logout(); }}>Sign out</button>
             </>
           ) : (
             <>
@@ -63,7 +72,7 @@ export default function Navbar() {
         </div>
         <button
           type="button"
-          className="menu-toggle"
+          className={`menu-toggle ${menuOpen ? 'active' : ''}`}
           onClick={() => setMenuOpen((open) => !open)}
           aria-expanded={menuOpen}
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}

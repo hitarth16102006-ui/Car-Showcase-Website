@@ -37,8 +37,8 @@ export default function Footer() {
           <p><a href="mailto:hello@autoverse.com">hello@autoverse.com</a></p>
           <p>New Delhi, India · Mon–Sat, 9 AM–7 PM</p>
           <div className="footer-social">
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">Instagram</a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">Facebook</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
             <Link to="/contact">WhatsApp concierge</Link>
           </div>
         </div>

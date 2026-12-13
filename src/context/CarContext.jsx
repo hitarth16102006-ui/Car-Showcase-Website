@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import useLocalStorage from '../hooks/useLocalStorage';
 import { carService } from '../services/carService';
+import { createId } from '../utils/carHelpers';
 
 const CarContext = createContext(null);
 
@@ -15,37 +16,70 @@ export function CarProvider({ children }) {
   const [user, setUser] = useLocalStorage('autoverse:user', null);
   const [toasts, setToasts] = useState([]);
   const toastTimers = useRef(new Map());
+  const abortRef = useRef(null);
+  const garageRef = useRef(garage);
+  const comparisonRef = useRef(comparison);
+
+  useEffect(() => {
+    garageRef.current = garage;
+  }, [garage]);
+
+  useEffect(() => {
+    comparisonRef.current = comparison;
+  }, [comparison]);
 
   const loadCars = useCallback(async () => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
     setLoading(true);
     setError('');
     let lastError;
+
     for (let attempt = 0; attempt < 3; attempt += 1) {
       try {
-        const inventory = await carService.getCars();
+        const inventory = await carService.getCars({ signal: controller.signal });
+        if (controller.signal.aborted) return;
         setCars(inventory);
         setLoading(false);
         return;
       } catch (requestError) {
-        if (requestError.name === 'AbortError') return;
+        if (requestError.name === 'AbortError' || controller.signal.aborted) return;
         lastError = requestError;
-        if (attempt < 2) await new Promise((resolve) => window.setTimeout(resolve, 350 * (attempt + 1)));
+        if (attempt < 2) {
+          try {
+            await new Promise((resolve, reject) => {
+              const timer = window.setTimeout(resolve, 350 * (attempt + 1));
+              controller.signal.addEventListener('abort', () => {
+                window.clearTimeout(timer);
+                reject(requestError);
+              }, { once: true });
+            });
+          } catch {
+            return;
+          }
+        }
       }
     }
-    setError(lastError?.message || 'Unable to load the vehicle collection.');
-    setLoading(false);
+
+    if (!controller.signal.aborted) {
+      setError(lastError?.message || 'Unable to load the vehicle collection.');
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
     loadCars();
     return () => {
+      abortRef.current?.abort();
       toastTimers.current.forEach((timer) => window.clearTimeout(timer));
       toastTimers.current.clear();
     };
   }, [loadCars]);
 
   const notify = useCallback((message, type = 'success') => {
-    const id = `${Date.now()}-${Math.random()}`;
+    const id = createId();
     setToasts((items) => [...items, { id, message, type }]);
     const timer = window.setTimeout(() => {
       setToasts((items) => items.filter((toast) => toast.id !== id));
@@ -62,20 +96,27 @@ export function CarProvider({ children }) {
   }, []);
 
   const toggleGarage = useCallback((id) => {
-    const saved = garage.includes(id);
-    setGarage((items) => saved ? items.filter((item) => item !== id) : [...items, id]);
+    const saved = garageRef.current.includes(id);
+    setGarage((items) => (
+      items.includes(id) ? items.filter((item) => item !== id) : [...items, id]
+    ));
     notify(saved ? 'Removed from your garage.' : 'Added to your garage.');
-  }, [garage, notify, setGarage]);
+  }, [notify, setGarage]);
 
   const toggleComparison = useCallback((id) => {
-    const selected = comparison.includes(id);
-    if (!selected && comparison.length >= 3) {
+    const current = comparisonRef.current;
+    const selected = current.includes(id);
+    if (!selected && current.length >= 3) {
       notify('Compare up to three cars at a time.', 'error');
       return;
     }
-    setComparison((items) => selected ? items.filter((item) => item !== id) : [...items, id]);
+    setComparison((items) => {
+      if (items.includes(id)) return items.filter((item) => item !== id);
+      if (items.length >= 3) return items;
+      return [...items, id];
+    });
     notify(selected ? 'Removed from comparison.' : 'Added to comparison.');
-  }, [comparison, notify, setComparison]);
+  }, [notify, setComparison]);
 
   const removeFromGarage = useCallback((id) => {
     setGarage((items) => items.filter((item) => item !== id));
@@ -88,17 +129,23 @@ export function CarProvider({ children }) {
   }, [notify, setComparison]);
 
   const addBooking = useCallback((booking) => {
-    setBookings((items) => [{ ...booking, id: crypto.randomUUID(), status: 'Requested', createdAt: new Date().toISOString() }, ...items]);
+    setBookings((items) => [
+      { ...booking, id: createId(), status: 'Requested', createdAt: new Date().toISOString() },
+      ...items
+    ]);
     notify('Your test drive request has been saved.');
   }, [notify, setBookings]);
 
   const addInquiry = useCallback((inquiry) => {
-    setInquiries((items) => [{ ...inquiry, id: crypto.randomUUID(), status: 'New', createdAt: new Date().toISOString() }, ...items]);
+    setInquiries((items) => [
+      { ...inquiry, id: createId(), status: 'New', createdAt: new Date().toISOString() },
+      ...items
+    ]);
     notify('Your enquiry has been sent.');
   }, [notify, setInquiries]);
 
   const updateRecordStatus = useCallback((kind, id, status) => {
-    const update = (records) => records.map((record) => record.id === id ? { ...record, status } : record);
+    const update = (records) => records.map((record) => (record.id === id ? { ...record, status } : record));
     if (kind === 'booking') setBookings(update);
     if (kind === 'inquiry') setInquiries(update);
     notify('Status updated.');

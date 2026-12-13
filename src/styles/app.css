@@ -1,34 +1,57 @@
 :root {
   color-scheme: dark;
   --av-bg: #080808;
-  --av-panel: #111111;
+  --av-bg-alt: #101010;
+  --av-panel: #121212;
   --av-panel-raised: #181818;
-  --av-border: #2a2a2a;
-  --av-text: #f7f5f2;
-  --av-muted: #a6a6a6;
+  --av-input-bg: #161616;
+  --av-nav-bg: rgba(8, 8, 8, 0.96);
+  --av-border: #2c2c2c;
+  --av-heading: #ffffff;
+  --av-text: #f3f1ed;
+  --av-muted: #b0b0b0;
   --av-accent: #e63946;
+  --av-accent-hover: #c9303c;
+  --av-accent-text: #ff7a84;
+  --av-accent-contrast: #ffffff;
   --av-gold: #d4af37;
+  --av-error: #ff8189;
+  --av-learn-bg: rgba(255, 255, 255, 0.08);
+  --av-learn-hover: rgba(255, 255, 255, 0.14);
+  --av-learn-border: rgba(255, 255, 255, 0.18);
+  --av-tabs-bg: rgba(8, 8, 8, 0.95);
+  --av-backdrop: rgba(0, 0, 0, 0.78);
+  --av-feature-check: #73c68c;
 }
 
-body {
-  background-color: var(--av-bg);
-  color: var(--av-text);
-}
-
-button,
-select,
-input,
-textarea {
-  color: inherit;
+body.light-theme {
+  color-scheme: light;
+  --av-bg: #f6f2e9;
+  --av-bg-alt: #ece5d8;
+  --av-panel: #ffffff;
+  --av-panel-raised: #ffffff;
+  --av-input-bg: #fcfaf5;
+  --av-nav-bg: rgba(255, 253, 249, 0.96);
+  --av-border: #d8cfc0;
+  --av-heading: #181715;
+  --av-text: #22201d;
+  --av-muted: #5a554d;
+  --av-accent: #9c6e24;
+  --av-accent-hover: #7d571a;
+  --av-accent-text: #855a16;
+  --av-accent-contrast: #ffffff;
+  --av-gold: #855a16;
+  --av-error: #b42318;
+  --av-learn-bg: rgba(24, 23, 21, 0.06);
+  --av-learn-hover: rgba(24, 23, 21, 0.12);
+  --av-learn-border: #c9bfae;
+  --av-tabs-bg: rgba(246, 242, 233, 0.96);
+  --av-backdrop: rgba(24, 23, 21, 0.58);
+  --av-feature-check: #1f6f3f;
 }
 
 .av-header .navbar {
   grid-template-areas: "logo menu" "links links" "buttons buttons";
-  min-height: 70px;
-}
-
-.av-header .nav-logo-link {
-  grid-area: logo;
   min-height: 70px;
 }
 
@@ -57,10 +80,10 @@ textarea {
   height: 1.4rem;
   place-items: center;
   margin-left: 0.4rem;
-  padding: 0 0.25rem;
+  padding: 0 0.3rem;
   border-radius: 999px;
   background: var(--av-accent);
-  color: #fff;
+  color: var(--av-accent-contrast);
   font-size: 0.7rem;
   font-weight: 800;
 }
@@ -70,30 +93,39 @@ textarea {
   padding-top: 130px;
 }
 
+.av-hero .hero-small,
+.av-hero .hero-text,
+.av-hero .hero-buttons,
 .av-hero .hero-heading .word {
   opacity: 1;
   transform: none;
-  animation: av-rise-in 0.7s ease both;
+  animation: av-rise-in 0.65s ease both;
 }
 
-.av-hero .hero-heading .word:nth-child(2) { animation-delay: 0.08s; }
-.av-hero .hero-heading .word:nth-child(3) { animation-delay: 0.16s; }
-.av-hero .hero-heading .word:nth-child(4) { animation-delay: 0.24s; }
+.av-hero .hero-heading .word:nth-child(2) { animation-delay: 0.06s; }
+.av-hero .hero-heading .word:nth-child(3) { animation-delay: 0.12s; }
+.av-hero .hero-heading .word:nth-child(4) { animation-delay: 0.18s; }
+.av-hero .hero-text { animation-delay: 0.2s; }
+.av-hero .hero-buttons { animation-delay: 0.28s; }
 
 @keyframes av-rise-in {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+.av-hero .hero-small {
+  color: #ff6b74;
 }
 
 .av-hero-note {
   margin-top: 2rem;
-  color: #c2c2c2;
-  font-size: 0.82rem;
+  color: #d4d4d4;
+  font-size: 0.85rem;
   letter-spacing: 0.06em;
 }
 
 .av-hero-note span {
-  color: #fff;
+  color: #ffffff;
   font-weight: 800;
 }
 
@@ -109,9 +141,9 @@ textarea {
 .av-page .eyebrow,
 .av-auth-page .eyebrow {
   margin: 0 0 0.65rem;
-  color: var(--av-accent);
+  color: var(--av-accent-text);
   letter-spacing: 0.2em;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -148,7 +180,8 @@ textarea {
   text-transform: uppercase;
 }
 
-.av-car-card .car-details h2 {
+.av-car-card .car-details h2,
+.av-car-card .car-details h3 {
   min-height: 1.5em;
 }
 
@@ -162,27 +195,22 @@ textarea {
 
 .av-car-card .price {
   margin-top: 0.9rem;
-}
-
-.av-car-card .wishlist-heart {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  color: #fff;
-  font-size: 1.35rem;
+  color: var(--av-accent-text);
 }
 
 .av-car-placeholder {
   display: grid;
   width: 100%;
-  min-height: 220px;
+  height: 100%;
+  min-height: 180px;
   place-items: center;
-  background: radial-gradient(ellipse at center, #303030, #101010 70%);
-  color: #ddd;
-  font-size: 1.5rem;
+  padding: 1rem;
+  background: radial-gradient(ellipse at center, var(--av-bg-alt), var(--av-panel) 75%);
+  color: var(--av-muted);
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.16em;
+  text-align: center;
   text-transform: uppercase;
 }
 
@@ -224,7 +252,7 @@ textarea {
 .av-reset-button:hover,
 .av-compare-button.is-selected {
   border-color: var(--av-accent);
-  color: #ff6872;
+  color: var(--av-accent-text);
 }
 
 .av-quick-button {
@@ -236,9 +264,14 @@ textarea {
   text-align: center;
 }
 
+.av-home .featured-cars,
+.av-home .popular-brands {
+  background: var(--av-bg);
+}
+
 .av-home .why-choose-us,
-.av-home .testimonials {
-  background: #101010;
+.av-home .statistics {
+  background: var(--av-bg-alt);
 }
 
 .av-home .features-grid {
@@ -249,21 +282,6 @@ textarea {
 
 .av-home .feature-card {
   min-height: 220px;
-  border: 1px solid var(--av-border);
-  border-radius: 10px;
-  background: #141414;
-}
-
-.av-home .feature-icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid rgba(230, 57, 70, 0.5);
-  border-radius: 50%;
-  color: var(--av-accent);
-  font-size: 0.8rem;
-  font-weight: 800;
 }
 
 .av-home .brands-grid {
@@ -283,8 +301,8 @@ textarea {
   padding: 0.9rem 1rem;
   border: 1px solid var(--av-border);
   border-radius: 7px;
-  background: #141414;
-  color: #eee;
+  background: var(--av-panel);
+  color: var(--av-heading);
   font-weight: 600;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
@@ -300,12 +318,12 @@ textarea {
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
 
-.av-home .stat-number {
-  color: var(--av-accent);
+.av-home-cta {
+  background: radial-gradient(ellipse at 50% 10%, rgba(230, 57, 70, 0.13), transparent 55%), var(--av-bg);
 }
 
-.av-home-cta {
-  background: radial-gradient(ellipse at 50% 10%, rgba(230, 57, 70, 0.13), transparent 55%), #0d0d0d;
+body.light-theme .av-home-cta {
+  background: radial-gradient(ellipse at 50% 10%, rgba(156, 110, 36, 0.14), transparent 55%), var(--av-bg);
 }
 
 .av-home-cta .newsletter-box {
@@ -317,7 +335,8 @@ textarea {
 
 .av-home-cta .newsletter-title {
   margin: 0.6rem 0;
-  color: #fff;
+  color: var(--av-heading);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
 }
 
 .av-home-cta .newsletter-text {
@@ -331,10 +350,6 @@ textarea {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.8rem;
-}
-
-.av-cta-actions .learn-btn {
-  border: 1px solid rgba(255,255,255,.2);
 }
 
 .av-page {
@@ -356,6 +371,7 @@ textarea {
   font-size: clamp(2.2rem, 6vw, 4.7rem);
   line-height: 1.02;
   letter-spacing: -0.045em;
+  color: var(--av-heading);
 }
 
 .av-page-hero h1 span,
@@ -401,7 +417,7 @@ textarea {
   padding: 0 0.85rem;
   border: 1px solid var(--av-border);
   border-radius: 6px;
-  background: rgba(15, 15, 15, 0.92);
+  background: var(--av-input-bg);
   color: var(--av-muted);
 }
 
@@ -417,7 +433,7 @@ textarea {
   border: 0;
   outline: 0;
   background: transparent;
-  color: #f4f4f4;
+  color: var(--av-text);
   font-size: 0.85rem;
 }
 
@@ -426,7 +442,8 @@ textarea {
 }
 
 .av-select-filter option {
-  background: #111;
+  background: var(--av-panel);
+  color: var(--av-text);
 }
 
 .av-search:focus-within,
@@ -449,7 +466,7 @@ textarea {
 }
 
 .av-results-heading strong {
-  color: var(--av-text);
+  color: var(--av-heading);
 }
 
 .av-pagination {
@@ -466,7 +483,7 @@ textarea {
   padding: 0.45rem 0.7rem;
   border: 1px solid var(--av-border);
   border-radius: 5px;
-  background: #121212;
+  background: var(--av-panel);
   color: var(--av-text);
   cursor: pointer;
 }
@@ -479,6 +496,7 @@ textarea {
 .av-pagination button.is-current {
   border-color: var(--av-accent);
   background: var(--av-accent);
+  color: var(--av-accent-contrast);
 }
 
 .av-state-card {
@@ -490,12 +508,15 @@ textarea {
   padding: 2rem;
   border: 1px dashed var(--av-border);
   border-radius: 10px;
+  background: var(--av-panel);
   text-align: center;
 }
 
+.av-state-card h1,
 .av-state-card h2,
 .av-state-card h3 {
   margin: 0;
+  color: var(--av-heading);
 }
 
 .av-state-card p {
@@ -509,12 +530,12 @@ textarea {
   overflow: hidden;
   border: 1px solid var(--av-border);
   border-radius: 10px;
-  background: #141414;
+  background: var(--av-panel);
 }
 
 .av-skeleton-card > div {
   height: 220px;
-  background: linear-gradient(90deg, #171717, #252525, #171717);
+  background: linear-gradient(90deg, var(--av-panel), var(--av-bg-alt), var(--av-panel));
   background-size: 200% 100%;
   animation: av-shimmer 1.4s infinite linear;
 }
@@ -524,7 +545,7 @@ textarea {
   height: 100px;
   margin: 1rem;
   border-radius: 6px;
-  background: linear-gradient(90deg, #171717, #252525, #171717);
+  background: linear-gradient(90deg, var(--av-panel), var(--av-bg-alt), var(--av-panel));
   background-size: 200% 100%;
   animation: av-shimmer 1.4s infinite linear;
 }
@@ -548,7 +569,7 @@ textarea {
   place-items: center;
   overflow-y: auto;
   padding: 1rem;
-  background: rgba(0, 0, 0, 0.78);
+  background: var(--av-backdrop);
   backdrop-filter: blur(7px);
 }
 
@@ -557,10 +578,11 @@ textarea {
   max-height: min(90vh, 900px);
   overflow: auto;
   padding: 1.25rem;
-  border: 1px solid #333;
+  border: 1px solid var(--av-border);
   border-radius: 12px;
-  background: #111;
-  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.65);
+  background: var(--av-panel);
+  color: var(--av-text);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.45);
 }
 
 .av-modal-heading {
@@ -574,6 +596,7 @@ textarea {
 .av-modal-heading h2 {
   margin: 0;
   font-size: 1.3rem;
+  color: var(--av-heading);
 }
 
 .av-icon-button,
@@ -586,26 +609,35 @@ textarea {
   border: 1px solid var(--av-border);
   border-radius: 50%;
   background: transparent;
-  color: #fff;
+  color: var(--av-heading);
   font-size: 1.45rem;
   cursor: pointer;
 }
 
-.av-quick-view > img {
+.av-quick-view > img,
+.av-quick-view > .av-car-placeholder {
   width: 100%;
   max-height: 280px;
   object-fit: cover;
   border-radius: 7px;
+  margin-bottom: 0.9rem;
 }
 
 .av-quick-view > p:not(.price) {
   color: var(--av-muted);
 }
 
-.av-quick-view-actions {
+.av-quick-view-actions,
+.av-modal-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.av-confirm-dialog p {
+  color: var(--av-text);
+  margin-bottom: 0.5rem;
 }
 
 .av-form {
@@ -621,7 +653,7 @@ textarea {
 .av-field {
   display: grid;
   gap: 0.4rem;
-  color: #eee;
+  color: var(--av-heading);
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -634,10 +666,10 @@ textarea {
   width: 100%;
   min-height: 46px;
   padding: 0.7rem 0.8rem;
-  border: 1px solid #333;
+  border: 1px solid var(--av-border);
   border-radius: 5px;
-  background: #171717;
-  color: #f8f8f8;
+  background: var(--av-input-bg);
+  color: var(--av-text);
 }
 
 .av-field textarea {
@@ -652,7 +684,7 @@ textarea {
 }
 
 .av-field-error {
-  color: #ff8189;
+  color: var(--av-error);
   font-size: 0.78rem;
   font-weight: 500;
 }
@@ -677,7 +709,7 @@ textarea {
   border-radius: 7px;
   background: #13251a;
   color: #eaffee;
-  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
 .av-toast-error {
@@ -689,11 +721,8 @@ textarea {
   width: 30px;
   height: 30px;
   border: 0;
+  color: #ffffff;
   font-size: 1.2rem;
-}
-
-.av-cars-page .av-modal .av-form {
-  margin-top: 1rem;
 }
 
 .av-details-page {
@@ -711,7 +740,7 @@ textarea {
 }
 
 .av-breadcrumb a:hover {
-  color: #fff;
+  color: var(--av-heading);
 }
 
 .av-detail-hero {
@@ -728,10 +757,11 @@ textarea {
   aspect-ratio: 16 / 10;
   border: 1px solid var(--av-border);
   border-radius: 11px;
-  background: #121212;
+  background: var(--av-panel);
 }
 
-.av-detail-main-image > img {
+.av-detail-main-image > img,
+.av-detail-main-image > .av-car-placeholder {
   width: 100%;
   height: 100%;
   position: absolute;
@@ -747,7 +777,14 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #fff;
+  color: #ffffff;
+}
+
+.av-gallery-controls span {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  font-size: 0.78rem;
 }
 
 .av-gallery-controls button {
@@ -755,9 +792,10 @@ textarea {
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid rgba(255,255,255,.25);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
-  background: rgba(0,0,0,.65);
+  background: rgba(0, 0, 0, 0.7);
+  color: #ffffff;
   cursor: pointer;
 }
 
@@ -773,9 +811,10 @@ textarea {
   height: 58px;
   flex: 0 0 auto;
   overflow: hidden;
-  border: 1px solid var(--av-border);
+  border: 2px solid var(--av-border);
   border-radius: 5px;
-  background: #111;
+  background: var(--av-panel);
+  cursor: pointer;
 }
 
 .av-gallery-thumbnails button.is-selected {
@@ -792,6 +831,7 @@ textarea {
   margin: 0.3rem 0 1rem;
   font-size: clamp(2rem, 5vw, 3.8rem);
   line-height: 1.05;
+  color: var(--av-heading);
 }
 
 .av-detail-description {
@@ -800,7 +840,7 @@ textarea {
 
 .av-detail-price {
   margin: 1.4rem 0;
-  color: #fff;
+  color: var(--av-heading);
   font-size: 1.6rem;
   font-weight: 800;
 }
@@ -814,19 +854,52 @@ textarea {
   text-transform: uppercase;
 }
 
+.av-variant-picker,
 .av-color-picker {
   margin: 1.4rem 0;
   padding: 0;
   border: 0;
 }
 
+.av-variant-picker legend,
 .av-color-picker legend {
   margin-bottom: 0.75rem;
   font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--av-heading);
 }
 
 .av-color-picker legend span {
   color: var(--av-muted);
+}
+
+.av-variant-picker > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.av-variant-button {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--av-border);
+  border-radius: 6px;
+  background: var(--av-panel);
+  color: var(--av-heading);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.av-variant-button small {
+  color: var(--av-muted);
+  font-size: 0.75rem;
+}
+
+.av-variant-button.is-selected {
+  border-color: var(--av-accent);
+  background: var(--av-bg-alt);
 }
 
 .av-color-picker > div {
@@ -836,9 +909,9 @@ textarea {
 }
 
 .av-color-picker button {
-  width: 28px;
-  height: 28px;
-  border: 2px solid #888;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--av-border);
   border-radius: 50%;
   background: var(--swatch);
   cursor: pointer;
@@ -853,10 +926,6 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-}
-
-.av-detail-actions .learn-btn {
-  border: 1px solid rgba(255,255,255,.18);
 }
 
 .av-performance-strip {
@@ -877,6 +946,7 @@ textarea {
   margin: 0.25rem 0 0;
   font-size: 0.95rem;
   font-weight: 800;
+  color: var(--av-heading);
 }
 
 .av-detail-tabs {
@@ -890,7 +960,7 @@ textarea {
   margin: 0 auto;
   padding: 1rem 0.2rem;
   border-bottom: 1px solid var(--av-border);
-  background: rgba(8,8,8,.95);
+  background: var(--av-tabs-bg);
 }
 
 .av-detail-tabs a {
@@ -898,12 +968,13 @@ textarea {
   padding-bottom: 0.25rem;
   color: var(--av-muted);
   font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .av-detail-tabs a.active,
 .av-detail-tabs a:hover {
   border-bottom: 2px solid var(--av-accent);
-  color: #fff;
+  color: var(--av-heading);
 }
 
 .av-detail-content {
@@ -918,6 +989,7 @@ textarea {
 .av-emi-layout h2 {
   margin: 0.3rem 0 1rem;
   font-size: clamp(1.7rem, 4vw, 2.6rem);
+  color: var(--av-heading);
 }
 
 .av-detail-copy > p:not(.eyebrow) {
@@ -945,10 +1017,12 @@ textarea {
 .av-admin-inventory h2 {
   margin: 0;
   font-size: clamp(1.4rem, 4vw, 2.1rem);
+  color: var(--av-heading);
 }
 
 .av-subheading > span {
   color: var(--av-gold);
+  font-weight: 700;
 }
 
 .av-review-grid {
@@ -961,20 +1035,23 @@ textarea {
   padding: 1.2rem;
   border: 1px solid var(--av-border);
   border-radius: 8px;
-  background: #111;
+  background: var(--av-panel);
 }
 
 .av-review-card > div {
   color: var(--av-gold);
+  margin-bottom: 0.5rem;
 }
 
 .av-review-card p {
-  color: #ccc;
+  color: var(--av-text);
   line-height: 1.7;
+  margin-bottom: 0.75rem;
 }
 
 .av-review-card strong {
   font-size: 0.85rem;
+  color: var(--av-heading);
 }
 
 .av-spec-grid {
@@ -988,7 +1065,7 @@ textarea {
   padding: 1rem;
   border: 1px solid var(--av-border);
   border-radius: 6px;
-  background: #111;
+  background: var(--av-panel);
 }
 
 .av-spec-grid dt {
@@ -1000,6 +1077,7 @@ textarea {
 .av-spec-grid dd {
   margin: 0.3rem 0 0;
   font-weight: 700;
+  color: var(--av-heading);
 }
 
 .av-feature-list {
@@ -1017,10 +1095,13 @@ textarea {
   padding: 0.85rem;
   border: 1px solid var(--av-border);
   border-radius: 6px;
+  background: var(--av-panel);
+  color: var(--av-text);
 }
 
 .av-feature-list li span {
-  color: #73c68c;
+  color: var(--av-feature-check);
+  font-weight: 700;
 }
 
 .av-emi-layout {
@@ -1046,7 +1127,11 @@ textarea {
   padding: 1.5rem;
   border: 1px solid var(--av-border);
   border-radius: 10px;
-  background: radial-gradient(ellipse at 90% 10%, rgba(230,57,70,.15), transparent 50%), #111;
+  background: radial-gradient(ellipse at 90% 10%, rgba(230, 57, 70, 0.14), transparent 50%), var(--av-panel);
+}
+
+body.light-theme .av-emi-result {
+  background: radial-gradient(ellipse at 90% 10%, rgba(156, 110, 36, 0.14), transparent 50%), var(--av-panel);
 }
 
 .av-emi-result span,
@@ -1056,6 +1141,7 @@ textarea {
 
 .av-emi-result strong {
   font-size: clamp(2rem, 6vw, 3.2rem);
+  color: var(--av-heading);
 }
 
 .av-similar-cars {
@@ -1072,6 +1158,7 @@ textarea {
 
 .av-similar-cars h2 {
   margin: 0;
+  color: var(--av-heading);
 }
 
 .av-contact-layout,
@@ -1087,13 +1174,14 @@ textarea {
   padding: 1.3rem;
   border: 1px solid var(--av-border);
   border-radius: 10px;
-  background: #111;
+  background: var(--av-panel);
 }
 
 .av-contact-form h2,
 .av-admin-form h2 {
   margin: 0.2rem 0;
   font-size: 1.7rem;
+  color: var(--av-heading);
 }
 
 .av-form-grid {
@@ -1106,7 +1194,7 @@ textarea {
   align-items: start;
   gap: 0.6rem;
   color: var(--av-muted);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
 }
 
 .av-consent input {
@@ -1118,7 +1206,7 @@ textarea {
 .av-contact-aside > a,
 .av-about-story a,
 .av-legal-copy a {
-  color: #ff6872;
+  color: var(--av-accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1131,6 +1219,7 @@ textarea {
 .av-contact-aside h2 {
   margin: 0.4rem 0 1rem;
   font-size: clamp(1.7rem, 4vw, 2.5rem);
+  color: var(--av-heading);
 }
 
 .av-contact-aside > p:not(.eyebrow) {
@@ -1148,11 +1237,16 @@ textarea {
   padding: 1.2rem;
   border: 1px solid var(--av-border);
   border-radius: 8px;
-  background: #111;
+  background: var(--av-panel);
+}
+
+.av-concierge-card strong {
+  color: var(--av-heading);
 }
 
 .av-concierge-card p {
   color: var(--av-muted);
+  margin: 0.5rem 0 1rem;
 }
 
 .av-faq {
@@ -1168,9 +1262,11 @@ textarea {
 .av-faq-item summary {
   cursor: pointer;
   font-weight: 700;
+  color: var(--av-heading);
 }
 
 .av-faq-item p {
+  margin-top: 0.5rem;
   color: var(--av-muted);
   line-height: 1.7;
 }
@@ -1219,7 +1315,8 @@ textarea {
   width: 100%;
   min-width: 680px;
   border-collapse: collapse;
-  background: #111;
+  background: var(--av-panel);
+  color: var(--av-text);
 }
 
 .av-compare-table th,
@@ -1243,17 +1340,23 @@ textarea {
   gap: 0.4rem;
 }
 
-.av-compare-car-head img {
+.av-compare-car-head img,
+.av-compare-car-head .av-car-placeholder {
   width: 100%;
   height: 120px;
+  min-height: 120px;
   object-fit: cover;
   border-radius: 5px;
 }
 
 .av-compare-car-head > span {
-  color: var(--av-accent);
+  color: var(--av-accent-text);
   font-size: 0.7rem;
   text-transform: uppercase;
+}
+
+.av-compare-car-head strong {
+  color: var(--av-heading);
 }
 
 .av-compare-car-head a,
@@ -1262,7 +1365,7 @@ textarea {
   padding: 0;
   border: 0;
   background: none;
-  color: #ff6872;
+  color: var(--av-accent-text);
   font: inherit;
   font-size: 0.78rem;
   cursor: pointer;
@@ -1285,14 +1388,15 @@ textarea {
   height: 100%;
   border: 1px solid var(--av-border);
   border-radius: 8px;
-  background: #121212;
+  background: var(--av-panel);
 }
 
 .av-saved-car > a {
   display: block;
 }
 
-.av-saved-car img {
+.av-saved-car img,
+.av-saved-car .av-car-placeholder {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
@@ -1304,12 +1408,13 @@ textarea {
 
 .av-saved-car h3 {
   margin: 0 0 1rem;
+  color: var(--av-heading);
 }
 
 .av-saved-car .eyebrow {
-  color: var(--av-accent);
+  color: var(--av-accent-text);
   font-size: 0.68rem;
-  letter-spacing: .16em;
+  letter-spacing: 0.16em;
 }
 
 .av-empty-note {
@@ -1330,13 +1435,18 @@ textarea {
   padding: 1rem;
   border: 1px solid var(--av-border);
   border-radius: 7px;
-  background: #111;
+  background: var(--av-panel);
 }
 
 .av-record-card > div,
 .av-admin-list article > div {
   display: grid;
   gap: 0.2rem;
+}
+
+.av-record-card strong,
+.av-admin-list article strong {
+  color: var(--av-heading);
 }
 
 .av-record-card > div span,
@@ -1363,7 +1473,7 @@ textarea {
   padding: 1.5rem;
   border: 1px solid var(--av-border);
   border-radius: 10px;
-  background: #111;
+  background: var(--av-panel);
 }
 
 .av-auth-card > p:not(.eyebrow) {
@@ -1374,13 +1484,19 @@ textarea {
   margin: 1.5rem 0;
 }
 
+.av-auth-switch {
+  color: var(--av-muted);
+}
+
 .av-auth-switch a {
-  color: #ff6872;
+  color: var(--av-accent-text);
   text-decoration: underline;
 }
 
 .av-privacy-note {
-  color: #999;
+  display: block;
+  margin-top: 0.75rem;
+  color: var(--av-muted);
   line-height: 1.5;
 }
 
@@ -1401,7 +1517,24 @@ textarea {
   display: grid;
   align-content: center;
   justify-items: center;
-  background: linear-gradient(rgba(8,8,8,.73), rgba(8,8,8,.94)), url('/Images/audi-r8-grey-front.png') center / cover no-repeat;
+  border-radius: 12px;
+  padding: 2.5rem 1.5rem;
+  background: linear-gradient(rgba(8, 8, 8, 0.72), rgba(8, 8, 8, 0.92)), url('/Images/audi-r8-grey-front.png') center / cover no-repeat;
+}
+
+.av-about-hero h1,
+.av-about-image h2 {
+  color: #ffffff;
+}
+
+.av-about-hero > p:not(.eyebrow),
+.av-about-image > p:not(.eyebrow) {
+  color: #dcdcdc;
+}
+
+.av-about-hero .eyebrow,
+.av-about-image .eyebrow {
+  color: #ff6b74;
 }
 
 .av-about-story {
@@ -1416,11 +1549,13 @@ textarea {
   margin: 0;
   font-size: clamp(2rem, 5vw, 3.4rem);
   line-height: 1.1;
+  color: var(--av-heading);
 }
 
 .av-about-story p {
   color: var(--av-muted);
   line-height: 1.8;
+  margin-bottom: 1rem;
 }
 
 .av-about-values {
@@ -1434,12 +1569,20 @@ textarea {
 
 .av-about-values article {
   padding: 1.2rem;
-  border-top: 1px solid var(--av-accent);
-  background: #111;
+  border: 1px solid var(--av-border);
+  border-top: 2px solid var(--av-accent);
+  border-radius: 8px;
+  background: var(--av-panel);
 }
 
 .av-about-values article > span {
-  color: var(--av-accent);
+  color: var(--av-accent-text);
+  font-weight: 800;
+}
+
+.av-about-values h2 {
+  margin: 0.4rem 0;
+  color: var(--av-heading);
 }
 
 .av-about-values p {
@@ -1466,7 +1609,7 @@ textarea {
   content: "";
   inset: 0;
   z-index: -1;
-  background: rgba(0,0,0,.72);
+  background: rgba(0, 0, 0, 0.72);
 }
 
 .av-about-image h2 {
@@ -1476,13 +1619,18 @@ textarea {
 .av-legal-copy {
   width: min(800px, 100%);
   margin: 0 auto;
-  color: #ccc;
+  color: var(--av-text);
   line-height: 1.8;
 }
 
 .av-legal-copy h2 {
   margin-top: 2rem;
-  color: #fff;
+  margin-bottom: 0.5rem;
+  color: var(--av-heading);
+}
+
+.av-legal-copy p {
+  color: var(--av-muted);
 }
 
 .av-not-found {
@@ -1496,6 +1644,7 @@ textarea {
 
 .av-not-found > p:not(.eyebrow) {
   color: var(--av-muted);
+  margin-bottom: 1.5rem;
 }
 
 .av-route-loading {
@@ -1508,6 +1657,10 @@ textarea {
 
 .av-footer .footer-content {
   grid-template-columns: 1fr;
+}
+
+.av-footer .footer-explore ul {
+  column-count: 1;
 }
 
 .av-footer .footer-bottom {
@@ -1537,78 +1690,6 @@ textarea {
   font-size: 0.76rem;
 }
 
-body.light-theme {
-  --av-bg: #f7f4ed;
-  --av-panel: #fff;
-  --av-panel-raised: #fff;
-  --av-border: #ded8cb;
-  --av-text: #242321;
-  --av-muted: #66625a;
-  color: #242321;
-}
-
-body.light-theme .av-header .navbar,
-body.light-theme .av-detail-tabs,
-body.light-theme .av-modal,
-body.light-theme .av-auth-card,
-body.light-theme .av-contact-form,
-body.light-theme .av-admin-form,
-body.light-theme .av-record-card,
-body.light-theme .av-saved-car,
-body.light-theme .av-compare-table,
-body.light-theme .av-review-card,
-body.light-theme .av-spec-grid > div,
-body.light-theme .av-field input,
-body.light-theme .av-field select,
-body.light-theme .av-field textarea,
-body.light-theme .av-search,
-body.light-theme .av-select-filter,
-body.light-theme .av-pagination button {
-  background-color: #fff;
-  color: #242321;
-}
-
-body.light-theme .av-field input,
-body.light-theme .av-field select,
-body.light-theme .av-field textarea,
-body.light-theme .av-search input,
-body.light-theme .av-select-filter select {
-  color: #242321;
-}
-
-body.light-theme .av-home .why-choose-us,
-body.light-theme .av-home .testimonials,
-body.light-theme .av-home .featured-cars,
-body.light-theme .av-home .popular-brands,
-body.light-theme .av-home-cta {
-  background-color: #eee9df;
-}
-
-body.light-theme .av-home .feature-card,
-body.light-theme .av-brand-tile {
-  background-color: #faf8f3;
-  color: #242321;
-}
-
-body.light-theme .av-car-card .car-details h2,
-body.light-theme .av-home .section-title,
-body.light-theme .av-home-cta .newsletter-title,
-body.light-theme .av-compare-table,
-body.light-theme .av-review-card strong,
-body.light-theme .av-detail-summary h1,
-body.light-theme .av-detail-price,
-body.light-theme .av-detail-tabs a.active {
-  color: #242321;
-}
-
-body.light-theme .av-detail-tabs {
-  background: rgba(247,244,237,.96);
-}
-
-body.light-theme .av-modal-backdrop {
-  background: rgba(35,32,28,.58);
-}
-
 @media (min-width: 600px) {
   .av-filter-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1624,6 +1705,10 @@ body.light-theme .av-modal-backdrop {
 
   .av-record-card {
     grid-template-columns: minmax(0, 1fr) minmax(140px, 210px) auto;
+  }
+
+  .av-admin-list article {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .av-footer .footer-content {
@@ -1643,18 +1728,18 @@ body.light-theme .av-modal-backdrop {
   }
 
   .av-detail-hero {
-    grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
     align-items: center;
   }
 
   .av-emi-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr);
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
     align-items: center;
   }
 
   .av-contact-layout,
   .av-admin-layout {
-    grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
   }
 
   .av-about-story {
@@ -1662,8 +1747,8 @@ body.light-theme .av-modal-backdrop {
   }
 
   .av-about-image {
-    margin-right: -4vw;
-    margin-left: -4vw;
+    margin-right: -4%;
+    margin-left: -4%;
   }
 
   .av-footer .footer-content {
@@ -1676,12 +1761,22 @@ body.light-theme .av-modal-backdrop {
     grid-template-columns: auto 1fr auto;
     grid-template-areas: "logo links buttons";
     min-height: 72px;
+    padding-inline: 2rem;
   }
 
   .av-header .nav-center,
-  .av-header .nav-buttons,
   .av-header .nav-center.open {
     display: block;
+    width: auto;
+  }
+
+  .av-header .nav-buttons,
+  .av-header .navbar.menu-open .nav-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    padding: 0;
     width: auto;
   }
 
@@ -1696,12 +1791,7 @@ body.light-theme .av-modal-backdrop {
   }
 
   .av-header .nav-links a {
-    font-size: 0.82rem;
-  }
-
-  .av-header .nav-buttons {
-    justify-content: end;
-    padding: 0;
+    font-size: 0.85rem;
   }
 
   .av-header .menu-toggle {
@@ -1711,12 +1801,12 @@ body.light-theme .av-modal-backdrop {
   .av-header .login-btn,
   .av-header .signup-btn {
     min-width: auto;
-    padding-inline: 0.8rem;
-    font-size: 0.8rem;
+    padding-inline: 0.85rem;
+    font-size: 0.82rem;
   }
 
   .av-filter-bar {
-    grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(130px, .8fr));
+    grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(130px, 0.8fr));
   }
 
   .av-search {
@@ -1731,7 +1821,7 @@ body.light-theme .av-modal-backdrop {
 
 @media (min-width: 1100px) {
   .av-filter-bar {
-    grid-template-columns: minmax(230px, 1.5fr) repeat(5, minmax(125px, .8fr)) auto;
+    grid-template-columns: minmax(230px, 1.5fr) repeat(5, minmax(125px, 0.8fr)) auto;
   }
 
   .av-reset-button {

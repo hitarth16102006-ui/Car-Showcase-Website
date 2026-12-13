@@ -1,12 +1,38 @@
 import carsUrl from '../data/cars.json?url';
+import { API_BASE_URL } from '../config/env';
 
-const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || 'mock';
-const pause = (duration = 450) => new Promise((resolve) => window.setTimeout(resolve, duration));
+const pause = (duration = 450, signal) => new Promise((resolve, reject) => {
+  if (signal?.aborted) {
+    const abortError = new Error('Request aborted');
+    abortError.name = 'AbortError';
+    reject(abortError);
+    return;
+  }
+
+  const timer = window.setTimeout(() => {
+    if (signal) signal.removeEventListener('abort', onAbort);
+    resolve();
+  }, duration);
+
+  function onAbort() {
+    window.clearTimeout(timer);
+    const abortError = new Error('Request aborted');
+    abortError.name = 'AbortError';
+    reject(abortError);
+  }
+
+  if (signal) {
+    signal.addEventListener('abort', onAbort, { once: true });
+  }
+});
 
 const readStored = (key, fallback) => {
   try {
     const value = window.localStorage.getItem(key);
-    return value === null ? fallback : JSON.parse(value);
+    if (value === null) return fallback;
+    const parsed = JSON.parse(value);
+    if (Array.isArray(fallback) && !Array.isArray(parsed)) return fallback;
+    return parsed;
   } catch (error) {
     console.error(`Unable to read ${key} from localStorage.`, error);
     return fallback;
@@ -23,8 +49,8 @@ const writeStored = (key, value) => {
 };
 
 async function requestCars(signal) {
-  await pause();
-  const endpoint = apiBaseUrl === 'mock' ? carsUrl : `${apiBaseUrl.replace(/\/$/, '')}/cars`;
+  await pause(450, signal);
+  const endpoint = API_BASE_URL === 'mock' ? carsUrl : `${API_BASE_URL.replace(/\/$/, '')}/cars`;
   const response = await fetch(endpoint, { signal });
   if (!response.ok) {
     throw new Error(`The vehicle service returned ${response.status}.`);
